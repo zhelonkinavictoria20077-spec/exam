@@ -1,0 +1,1087 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Oswald', sans-serif;
+}
+
+body{
+    background:#FFFDD0;
+    color:#000000;
+}
+
+/* ФОРМЫ С РАЗМЫТЫМ ФОНОМ */
+body.form-page {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+}
+
+body.form-page::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('img/1.jpg');
+    background-color: #006400;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-blend-mode: overlay;
+    filter: blur(8px);
+    z-index: -2;
+}
+
+body.form-page::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: -1;
+}
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+    background:#006400;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* ЛОГОТИП - ЕДИНЫЙ СТИЛЬ */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #FFDAB9;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.logo img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+}
+
+/* ОСНОВНЫЕ КРАСНЫЕ КНОПКИ */
+.btn, button, .filter-btn, .reset-btn {
+    background:#DC143C;
+    color:#ffffff;
+    border:none;
+    padding:10px 20px;
+    border-radius:14px;
+    text-decoration:none;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.3s;
+    display: inline-block;
+    text-align: center;
+}
+
+.btn:hover, button:hover, .filter-btn:hover, .reset-btn:hover {
+    background:#b01030;
+    transform: translateY(-2px);
+}
+
+/* КНОПКИ В ШАПКЕ */
+nav a {
+    background: transparent;
+    margin-left:15px;
+    border: 2px solid #FFFDD0;
+    color: #FFFDD0;
+    text-decoration: none;
+    padding: 8px 18px;
+    border-radius: 14px;
+    transition: 0.3s;
+    display: inline-block;
+    font-size: 16px;
+}
+
+nav a:hover {
+    background: #FFFDD0;
+    color: #006400;
+    transform: translateY(-2px);
+}
+
+/* СЛАЙДЕР */
+.hero{
+    padding:20px;
+}
+
+.slider{
+    position:relative;
+    width:100%;
+    max-width: 800px;
+    margin:0 auto;
+    overflow:hidden;
+    border-radius:25px;
+    border:4px solid #DAA520;
+    box-shadow:0 6px 15px rgba(0,0,0,0.15);
+}
+
+.slide{
+    width:100%;
+    display:none;
+    height: 450px;
+    object-fit:cover;
+}
+
+.slide.active{
+    display:block;
+}
+
+.prev,
+.next{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color:white;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    width: 50px;
+    height: 50px;
+    border-radius:50%;
+    cursor:pointer;
+    z-index:10;
+    font-size: 22px;
+    transition:0.3s;
+}
+
+.prev:hover,
+.next:hover {
+    background: rgba(0, 0, 0, 0.8);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.prev{
+    left:15px;
+}
+
+.next{
+    right:15px;
+}
+
+.hero-content{
+    text-align:center;
+    margin-top:35px;
+}
+
+.hero-content h1,
+h1{
+    font-size:36px;
+    color:#DC143C;
+    margin-bottom:15px;
+    font-weight:600;
+}
+
+.hero-content p,
+p{
+    font-size:16px;
+    color:#000000;
+    margin-bottom:20px;
+}
+
+/* СЕКЦИЯ О НАС */
+.about-section {
+    padding: 60px 20px 40px;
+    text-align: center;
+    background: linear-gradient(135deg, #f9f9f9 0%, #FFFDD0 100%);
+}
+
+.about-header h3 {
+    font-size: 18px;
+    color: #DAA520;
+    margin-bottom: 10px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.about-header h2 {
+    font-size: 42px;
+    color: #006400;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.about-header p {
+    font-size: 18px;
+    color: #666;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ДВА БЛОКА РЯДОМ */
+.advantages-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.advantage-card {
+    flex: 1;
+    min-width: 280px;
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+
+/* САМА КАРТОЧКА - ФОН */
+.advantage-card-1 {
+    background-image: url('img/1.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.advantage-card-2 {
+    background-image: url('img/2.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+/* РАЗМЫТИЕ ФОНА */
+.advantage-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-size: cover;
+    background-position: center;
+    filter: blur(8px);
+    z-index: 0;
+}
+
+.advantage-card-1::before {
+    background-image: url('img/1.jpg');
+}
+
+.advantage-card-2::before {
+    background-image: url('img/2.jpg');
+}
+
+/* Тёмный оверлей */
+.advantage-card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 1;
+}
+
+/* Контент карточки */
+.advantage-card-content {
+    position: relative;
+    z-index: 2;
+    padding: 40px 25px;
+    color: #ffffff;
+}
+
+.advantage-card-icon {
+    font-size: 55px;
+    margin-bottom: 20px;
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
+}
+
+.advantage-card-content h3 {
+    font-size: 26px;
+    color: #FFDAB9;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.advantage-card-content p {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #FFFDD0;
+    margin-bottom: 0;
+}
+
+.advantage-card:hover {
+    transform: translateY(-10px);
+}
+
+/* ФУТЕР */
+.footer {
+    background: #006400;
+    padding: 25px 20px;
+    margin-top: 60px;
+    text-align: center;
+}
+
+.footer-social {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+
+.social-icon {
+    display: inline-block;
+    width: 70px;
+    height: 70px;
+    transition: 0.3s;
+}
+
+.social-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.social-icon:hover {
+    transform: translateY(-3px);
+    opacity: 0.8;
+}
+
+.footer p {
+    color: #FFFDD0;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* ФОРМЫ */
+.form-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 450px;
+    margin: 0;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px 35px;
+    border-radius: 25px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    border: 2px solid rgba(0, 100, 0, 0.5);
+    backdrop-filter: blur(10px);
+    z-index: 2;
+}
+
+.form-container h1 {
+    text-align: center;
+    margin-bottom: 10px;
+    color: #006400;
+}
+
+.form-icon {
+    text-align: center;
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+.form-subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #006400;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea {
+    margin-top: 0;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background: #fffdf7;
+    font-family: 'Oswald', sans-serif;
+}
+
+.input-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus {
+    border-color: #006400;
+    box-shadow: 0 0 0 3px rgba(0,100,0,0.1);
+    outline: none;
+}
+
+.input-group input:hover,
+.input-group select:hover,
+.input-group textarea:hover {
+    border-color: #DAA520;
+}
+
+.input-hint {
+    font-size: 11px;
+    color: #999;
+    margin-top: 5px;
+    margin-left: 5px;
+}
+
+.error {
+    display: flex;
+    align-items: center;
+    background: #ffe6e6;
+    color: #DC143C;
+    padding: 12px;
+    border-radius: 12px;
+    margin-top: 15px;
+    font-size: 14px;
+    border-left: 4px solid #DC143C;
+}
+
+.success {
+    display: flex;
+    align-items: center;
+    background: #e0ffe0;
+    color: #006400;
+    padding: 12px;
+    border-radius: 12px;
+    margin-top: 15px;
+    font-size: 14px;
+    border-left: 4px solid #006400;
+}
+
+.error-icon,
+.success-icon {
+    margin-right: 8px;
+    font-size: 16px;
+}
+
+.submit-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 14px;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #006400, #008000, #00a000);
+    color: #ffffff;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background: linear-gradient(135deg, #008000, #00a000, #00c000);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,100,0,0.3);
+}
+
+.btn-icon {
+    font-size: 18px;
+}
+
+.form-footer {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.form-footer p {
+    margin-bottom: 0;
+    color: #666;
+}
+
+.form-footer a {
+    color: #DC143C;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.form-footer a:hover {
+    color: #006400;
+    text-decoration: underline;
+}
+
+/* ПРОФИЛЬ (ИСТОРИЯ ЗАЯВОК) */
+.profile-container {
+    max-width: 800px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    border: 2px solid #006400;
+}
+
+.profile-icon {
+    text-align: center;
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+.profile-container h1 {
+    text-align: center;
+    margin-bottom: 10px;
+    color: #006400;
+}
+
+.profile-subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+/* КАРТОЧКА ЗАЯВКИ */
+.booking-card {
+    background: #fffaf0;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+}
+
+.booking-card:hover {
+    transform: translateY(-3px);
+}
+
+.booking-header {
+    background: linear-gradient(135deg, #006400, #008000);
+    padding: 20px 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.booking-icon {
+    font-size: 35px;
+    background: rgba(255,255,255,0.2);
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.booking-header h2 {
+    color: #FFDAB9;
+    margin: 0;
+    flex: 1;
+    font-size: 22px;
+}
+
+.booking-status {
+    margin-left: auto;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.status-badge-new {
+    background: #ffe6e6;
+    color: #DC143C;
+}
+
+.status-badge-process {
+    background: #fff4e0;
+    color: #DAA520;
+}
+
+.status-badge-done {
+    background: #e0ffe0;
+    color: #006400;
+}
+
+/* ДЕТАЛИ ЗАЯВКИ */
+.booking-details {
+    padding: 20px 25px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    background: #ffffff;
+    border-bottom: 1px solid #eee;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.detail-icon {
+    font-size: 28px;
+}
+
+.detail-info strong {
+    display: block;
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 3px;
+}
+
+.detail-info p {
+    font-size: 16px;
+    color: #333;
+    margin: 0;
+}
+
+/* ФОРМА ОТЗЫВА */
+.review-form {
+    padding: 20px 25px;
+    background: #ffffff;
+}
+
+.review-form .input-group {
+    margin-bottom: 15px;
+}
+
+.review-form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 14px;
+    font-family: 'Oswald', sans-serif;
+    resize: vertical;
+    transition: all 0.3s ease;
+}
+
+.review-form textarea:focus {
+    border-color: #006400;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0,100,0,0.1);
+}
+
+.review-btn {
+    background: linear-gradient(135deg, #006400, #008000, #00a000);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.review-btn:hover {
+    background: linear-gradient(135deg, #008000, #00a000, #00c000);
+    transform: translateY(-2px);
+}
+
+/* ПУСТОЕ СОСТОЯНИЕ */
+.empty-state {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.empty-icon {
+    font-size: 70px;
+    margin-bottom: 20px;
+}
+
+.empty-state h3 {
+    color: #006400;
+    margin-bottom: 10px;
+    font-size: 24px;
+}
+
+.empty-state p {
+    color: #666;
+    margin-bottom: 10px;
+}
+
+/* ГРАДИЕНТНЫЕ ЗЕЛЕНЫЕ КНОПКИ ДЛЯ ФОРМ */
+.update-btn, 
+.status-form button,
+.profile-container button,
+.admin-container button {
+    background: linear-gradient(135deg, #006400, #008000, #00a000);
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: 0.3s;
+    display: inline-block;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.update-btn:hover, 
+.status-form button:hover,
+.profile-container button:hover,
+.admin-container button:hover {
+    background: linear-gradient(135deg, #008000, #00a000, #00c000);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,100,0,0.3);
+}
+
+/* АДМИН ПАНЕЛЬ */
+.admin-header {
+    background: #006400;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.admin-header .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #FFFDD0;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.admin-header .logo img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.admin-header .nav-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.admin-header .nav-buttons a {
+    background: transparent;
+    border: 2px solid #FFFDD0;
+    color: #FFFDD0;
+    padding: 8px 18px;
+    border-radius: 14px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.admin-header .nav-buttons a:hover {
+    background: #FFFDD0;
+    color: #006400;
+    transform: translateY(-2px);
+}
+
+.title-center {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #006400;
+    font-size: 28px;
+}
+
+.table-center {
+    display: flex;
+    justify-content: center;
+}
+
+.table-container {
+    width: 90%;
+    max-width: 1400px;
+}
+
+.admin-table-wrapper {
+    overflow-x: auto;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    border: 2px solid #006400;
+    background: #ffffff;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.admin-table th {
+    background: #006400;
+    color: #FFFDD0;
+    padding: 18px;
+    text-align: left;
+    font-size: 16px;
+    font-weight: bold;
+    border-bottom: 3px solid #FFFDD0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.admin-table td {
+    padding: 16px;
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 15px;
+    vertical-align: top;
+    background: #ffffff;
+}
+
+.admin-table tr:nth-child(even) td {
+    background: #f9f9f9;
+}
+
+.admin-table tr:hover td {
+    background: #fffaf0;
+}
+
+.admin-table td:first-child {
+    font-weight: bold;
+    color: #DC143C;
+    background: #f0f5f0;
+}
+
+.status-new {
+    color: #DC143C;
+    font-weight: 600;
+    background: #ffe6e6;
+    padding: 4px 8px;
+    border-radius: 12px;
+    display: inline-block;
+}
+
+.status-process {
+    color: #DAA520;
+    font-weight: 600;
+    background: #fff4e0;
+    padding: 4px 8px;
+    border-radius: 12px;
+    display: inline-block;
+}
+
+.status-done {
+    color: #006400;
+    font-weight: 600;
+    background: #e0ffe0;
+    padding: 4px 8px;
+    border-radius: 12px;
+    display: inline-block;
+}
+
+.status-form {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.status-form select {
+    margin-top: 0;
+    padding: 8px;
+    min-width: 130px;
+    border: 2px solid #006400;
+    border-radius: 8px;
+}
+
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: #f0f0f0;
+    color: #333;
+    text-decoration: none;
+}
+
+.filter-btn.active {
+    background: linear-gradient(135deg, #006400, #008000);
+    color: white;
+}
+
+.filter-btn:hover {
+    background: linear-gradient(135deg, #008000, #00a000);
+    color: white;
+}
+
+.reset-btn {
+    background: #6c757d;
+}
+
+.reset-btn:hover {
+    background: #5a6268;
+}
+
+
+
+@media (max-width: 768px) {
+    /* Шапка */
+    header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    /* КНОПКИ В РЯД */
+    nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+    
+    nav a {
+        margin: 0;
+    }
+    
+    /* Слайдер */
+    .slide {
+        height: 300px;
+    }
+    
+    .prev, .next {
+        padding: 8px 12px;
+        font-size: 14px;
+        width: 35px;
+        height: 35px;
+    }
+    
+    /* Заголовки */
+    .hero-content h1 {
+        font-size: 24px;
+    }
+    
+    .about-header h2 {
+        font-size: 24px;
+    }
+    
+    /* Блоки преимуществ */
+    .advantages-row {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    /* Формы */
+    .form-container {
+        width: 95%;
+        padding: 25px 20px;
+    }
+    
+    /* Профиль */
+    .booking-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .booking-status {
+        margin-left: 0;
+    }
+    
+    /* Админ панель */
+    .admin-header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    /* КНОПКИ АДМИНКИ В РЯД */
+    .admin-header .nav-buttons {
+        flex-direction: row;
+        justify-content: center;
+        gap: 10px;
+    }
+    
+    .title-center {
+        font-size: 22px;
+    }
+    
+    .filter-buttons {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .slide {
+        height: 220px;
+    }
+    
+    .hero-content h1 {
+        font-size: 20px;
+    }
+    
+    .btn, button {
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+    
+    /* КНОПКИ В РЯД НА ТЕЛЕФОНЕ */
+    nav {
+        gap: 8px;
+    }
+    
+    nav a {
+        padding: 5px 10px;
+        font-size: 12px;
+    }
+    
+    .admin-header .nav-buttons {
+        gap: 8px;
+    }
+    
+    .admin-header .nav-buttons a {
+        padding: 5px 10px;
+        font-size: 12px;
+    }
+    
+    .filter-buttons {
+        gap: 8px;
+    }
+    
+    .filter-btn {
+        padding: 5px 10px;
+        font-size: 12px;
+    }
+}
